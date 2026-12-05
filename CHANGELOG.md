@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.7.0] - 2026-12-05
+### Fixed
+- `.unarc()`: arcs with tiny sweep angle (huge radii) are emitted as lines, #69.
+- `.unarc()`: `S`/`s` after arc converted to `C`/`c` to keep its shape, #68.
+- TS definition: added types for public properties, #67.
+
+
 ## [2.6.0] - 2022-10-28
 ### Changed
 - For broken paths return valid part instead of discard all, #60.
@@ -165,6 +172,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First release.
 
 
+[2.7.0]: https://github.com/fontello/svgpath/compare/2.6.0...2.7.0
+[2.6.0]: https://github.com/fontello/svgpath/compare/2.5.0...2.6.0
 [2.5.0]: https://github.com/fontello/svgpath/compare/2.4.1...2.5.0
 [2.4.1]: https://github.com/fontello/svgpath/compare/2.4.0...2.4.1
 [2.4.0]: https://github.com/fontello/svgpath/compare/2.3.1...2.4.0
