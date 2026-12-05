@@ -1,6 +1,9 @@
 'use strict';
 
 
+var describe = require('node:test').describe;
+var it       = require('node:test').it;
+
 var assert = require('assert');
 var matrix = require('../lib/matrix');
 
