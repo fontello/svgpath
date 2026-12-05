@@ -17,9 +17,7 @@ export default [
     rules: {
       camelcase: 'off',
       'no-var': 'off',
-      'one-var': 'off',
       'no-useless-return': 'off',
-      '@stylistic/indent': 'off',
       '@stylistic/space-infix-ops': 'off'
     }
   },
