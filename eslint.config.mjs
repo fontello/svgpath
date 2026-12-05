@@ -1,7 +1,7 @@
-import neostandard from 'neostandard';
+import neostandard from 'neostandard'
 
 export default [
-  ...neostandard({ env: ['node'], semi: true }),
+  ...neostandard({ env: ['node'] }),
   {
     ignores: ['coverage/**', 'benchmark/implementations/**']
   },
@@ -27,4 +27,4 @@ export default [
       ecmaVersion: 5
     }
   }
-];
+]
