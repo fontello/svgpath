@@ -7,7 +7,6 @@ var assert = require('assert');
 var svgpath = require('../');
 
 describe('Transform', function () {
-
   describe('translate', function () {
     it('x only', function () {
       assert.strictEqual(

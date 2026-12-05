@@ -20,10 +20,7 @@ export default [
       'one-var': 'off',
       'no-useless-return': 'off',
       '@stylistic/indent': 'off',
-      '@stylistic/operator-linebreak': 'off',
-      '@stylistic/padded-blocks': 'off',
-      '@stylistic/space-infix-ops': 'off',
-      '@stylistic/spaced-comment': 'off'
+      '@stylistic/space-infix-ops': 'off'
     }
   },
   {

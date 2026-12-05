@@ -10,7 +10,6 @@ var path = require('path');
 var svgpath = require('../');
 
 describe('Path parse', function () {
-
   it('big batch', function () {
     var batch = fs.readFileSync(path.join(__dirname, '/fixtures/big.txt'), 'utf8').split(/[\r\n]/);
 

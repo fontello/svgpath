@@ -9,7 +9,6 @@ var matrix = require('../lib/matrix');
 var m;
 
 describe('Matrix', function () {
-
   it('ignore empty actions', function () {
     m = matrix();
 
@@ -65,5 +64,4 @@ describe('Matrix', function () {
     m.cache = [1, 2, 3, 4, 5, 6];
     assert.deepEqual(m.toArray(), [1, 2, 3, 4, 5, 6]);
   });
-
 });

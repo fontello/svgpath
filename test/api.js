@@ -7,7 +7,6 @@ var assert = require('assert');
 var svgpath = require('../');
 
 describe('API', function () {
-
   describe('from', function () {
     it('string', function () {
       assert.strictEqual(
