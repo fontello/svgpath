@@ -605,6 +605,18 @@ describe('API', function () {
       assert.strictEqual(last[5], 110.3);
       assert.strictEqual(last[6], 110.7);
     });
+
+    it('smooth curve after arc keeps its shape (#68)', function () {
+      assert.strictEqual(
+        svgpath('M0 0A10 10 0 0 1 20 0S40 10 40 0').unarc().round(2).toString(),
+        'M0 0C0-5.52 4.48-10 10-10 15.52-10 20-5.52 20 0 20 0 40 10 40 0'
+      );
+
+      assert.strictEqual(
+        svgpath('M0 0a10 10 0 0 1 20 0s20 10 20 0').unarc().round(2).toString(),
+        'M0 0C0-5.52 4.48-10 10-10 15.52-10 20-5.52 20 0c0 0 20 10 20 0'
+      );
+    });
   });
 
 
