@@ -1,12 +1,10 @@
 'use strict';
 
-
 var describe = require('node:test').describe;
-var it       = require('node:test').it;
+var it = require('node:test').it;
 
-var assert  = require('assert');
+var assert = require('assert');
 var svgpath = require('../');
-
 
 describe('API', function () {
 
@@ -76,7 +74,6 @@ describe('API', function () {
     });
   });
 
-
   describe('unshort - quadratic', function () {
     it("shouldn't change full arc", function () {
       assert.strictEqual(
@@ -106,7 +103,6 @@ describe('API', function () {
       );
     });
   });
-
 
   describe('abs', function () {
     it('should convert line', function () {
@@ -159,7 +155,6 @@ describe('API', function () {
     });
   });
 
-
   describe('rel', function () {
     it('should convert line', function () {
       assert.strictEqual(
@@ -211,7 +206,6 @@ describe('API', function () {
     });
   });
 
-
   describe('scale', function () {
     it('should scale abs curve', function () {
       assert.strictEqual(
@@ -260,7 +254,6 @@ describe('API', function () {
       );
     });
   });
-
 
   describe('rotate', function () {
     it('rotate by 90 degrees about point(10, 10)', function () {
@@ -314,7 +307,6 @@ describe('API', function () {
     });
   });
 
-
   describe('matrix', function () {
     // x = x*1.5 + y/2 + ( absolute ? 10 : 0)
     // y = x/2 + y*1.5 + ( absolute ? 15 : 0)
@@ -352,7 +344,6 @@ describe('API', function () {
     });
   });
 
-
   describe('combinations', function () {
     it('scale + translate', function () {
       assert.strictEqual(
@@ -375,7 +366,6 @@ describe('API', function () {
       );
     });
   });
-
 
   describe('translate', function () {
     it('should translate abs curve', function () {
@@ -425,7 +415,6 @@ describe('API', function () {
       );
     });
   });
-
 
   describe('round', function () {
     it('should round arcs', function () {
@@ -477,7 +466,6 @@ describe('API', function () {
       );
     });
   });
-
 
   describe('unarc', function () {
     it('almost complete arc gets expanded to 4 curves', function () {
@@ -574,7 +562,7 @@ describe('API', function () {
     });
 
     it('arcs with large radii stay within the chord bounding box', function () {
-      function bbox(path) {
+      function bbox (path) {
         var b = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
 
         path.iterate(function (s) {
@@ -621,7 +609,6 @@ describe('API', function () {
       );
     });
   });
-
 
   describe('arc transform edge cases', function () {
     it('replace arcs rx/ry = 0 with lines', function () {

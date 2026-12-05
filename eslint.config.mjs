@@ -20,11 +20,8 @@ export default [
       'one-var': 'off',
       'no-useless-return': 'off',
       '@stylistic/indent': 'off',
-      '@stylistic/no-multi-spaces': 'off',
-      '@stylistic/no-multiple-empty-lines': 'off',
       '@stylistic/operator-linebreak': 'off',
       '@stylistic/padded-blocks': 'off',
-      '@stylistic/space-before-function-paren': 'off',
       '@stylistic/space-infix-ops': 'off',
       '@stylistic/spaced-comment': 'off'
     }

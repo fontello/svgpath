@@ -1,15 +1,13 @@
 'use strict';
 
-
 var describe = require('node:test').describe;
-var it       = require('node:test').it;
+var it = require('node:test').it;
 
-var assert  = require('assert');
-var fs      = require('fs');
-var path    = require('path');
+var assert = require('assert');
+var fs = require('fs');
+var path = require('path');
 
 var svgpath = require('../');
-
 
 describe('Path parse', function () {
 
@@ -22,33 +20,30 @@ describe('Path parse', function () {
     }
   });
 
-
   it('empty string', function () {
     assert.strictEqual(svgpath('').toString(), '');
   });
-
 
   it('line terminators', function () {
     assert.strictEqual(svgpath('M0\r 0\n\u1680l2-3\nz').toString(), 'M0 0l2-3z');
   });
 
-
   it('params formats', function () {
-    assert.strictEqual(svgpath('M 0.0 0.0').toString(),  'M0 0');
-    assert.strictEqual(svgpath('M 1e2 0').toString(),    'M100 0');
-    assert.strictEqual(svgpath('M 1e+2 0').toString(),   'M100 0');
-    assert.strictEqual(svgpath('M +1e+2 0').toString(),  'M100 0');
-    assert.strictEqual(svgpath('M 1e-2 0').toString(),   'M0.01 0');
+    assert.strictEqual(svgpath('M 0.0 0.0').toString(), 'M0 0');
+    assert.strictEqual(svgpath('M 1e2 0').toString(), 'M100 0');
+    assert.strictEqual(svgpath('M 1e+2 0').toString(), 'M100 0');
+    assert.strictEqual(svgpath('M +1e+2 0').toString(), 'M100 0');
+    assert.strictEqual(svgpath('M 1e-2 0').toString(), 'M0.01 0');
     assert.strictEqual(svgpath('M 0.1e-2 0').toString(), 'M0.001 0');
-    assert.strictEqual(svgpath('M .1e-2 0').toString(),  'M0.001 0');
-    assert.strictEqual(svgpath('M0.6.5').toString(),     'M0.6 0.5');
+    assert.strictEqual(svgpath('M .1e-2 0').toString(), 'M0.001 0');
+    assert.strictEqual(svgpath('M0.6.5').toString(), 'M0.6 0.5');
   });
 
   it('repeated', function () {
-    assert.strictEqual(svgpath('M 0 0 100 100').toString(),  'M0 0L100 100');
-    assert.strictEqual(svgpath('m 0 0 100 100').toString(),  'M0 0l100 100');
-    assert.strictEqual(svgpath('M 0 0 R 1 1 2 2').toString(),  'M0 0R1 1 2 2');
-    assert.strictEqual(svgpath('M 0 0 r 1 1 2 2').toString(),  'M0 0r1 1 2 2');
+    assert.strictEqual(svgpath('M 0 0 100 100').toString(), 'M0 0L100 100');
+    assert.strictEqual(svgpath('m 0 0 100 100').toString(), 'M0 0l100 100');
+    assert.strictEqual(svgpath('M 0 0 R 1 1 2 2').toString(), 'M0 0R1 1 2 2');
+    assert.strictEqual(svgpath('M 0 0 r 1 1 2 2').toString(), 'M0 0r1 1 2 2');
   });
 
   it('arc flags', function () {

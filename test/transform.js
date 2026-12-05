@@ -1,12 +1,10 @@
 'use strict';
 
-
 var describe = require('node:test').describe;
-var it       = require('node:test').it;
+var it = require('node:test').it;
 
-var assert  = require('assert');
+var assert = require('assert');
 var svgpath = require('../');
-
 
 describe('Transform', function () {
 
@@ -53,7 +51,6 @@ describe('Transform', function () {
     });
   });
 
-
   describe('rotate', function () {
     it('rotate by 90 degrees about point(10, 10)', function () {
       assert.strictEqual(
@@ -69,7 +66,6 @@ describe('Transform', function () {
       );
     });
   });
-
 
   describe('scale', function () {
     it('scale picture by 2', function () {
@@ -94,7 +90,6 @@ describe('Transform', function () {
     });
   });
 
-
   describe('skew', function () {
     // SkewX matrix [ 1, 0, 4, 1, 0, 0 ],
     // x = x*1 + y*4 + 0 = x + y*4
@@ -117,7 +112,6 @@ describe('Transform', function () {
     });
   });
 
-
   describe('matrix', function () {
     // x = x*1.5 + y/2 + ( absolute ? 10 : 0)
     // y = x/2 + y*1.5 + ( absolute ? 15 : 0)
@@ -135,7 +129,6 @@ describe('Transform', function () {
       );
     });
   });
-
 
   describe('combinations', function () {
     it('scale + translate', function () {
@@ -159,7 +152,6 @@ describe('Transform', function () {
       );
     });
   });
-
 
   describe('misc', function () {
     it('empty transforms', function () {
