@@ -320,33 +320,33 @@ describe('API', function () {
     // y = x/2 + y*1.5 + ( absolute ? 15 : 0)
     it('path with absolute segments', function () {
       assert.strictEqual(
-        svgpath('M5 5 C20 30 10 15 30 15').matrix([ 1.5, 0.5, 0.5, 1.5, 10, 15 ]).toString(),
+        svgpath('M5 5 C20 30 10 15 30 15').matrix([1.5, 0.5, 0.5, 1.5, 10, 15]).toString(),
         'M20 25C55 70 32.5 42.5 62.5 52.5'
       );
     });
 
     it('path with relative segments', function () {
       assert.strictEqual(
-        svgpath('M5 5 c10 12 10 15 20 30').matrix([ 1.5, 0.5, 0.5, 1.5, 10, 15 ]).toString(),
+        svgpath('M5 5 c10 12 10 15 20 30').matrix([1.5, 0.5, 0.5, 1.5, 10, 15]).toString(),
         'M20 25c21 23 22.5 27.5 45 55'
       );
     });
 
     it('no change', function () {
       assert.strictEqual(
-        svgpath('M5 5 C20 30 10 15 30 15').matrix([ 1, 0, 0, 1, 0, 0 ]).toString(),
+        svgpath('M5 5 C20 30 10 15 30 15').matrix([1, 0, 0, 1, 0, 0]).toString(),
         'M5 5C20 30 10 15 30 15'
       );
     });
 
     it('should handle arcs', function () {
       assert.strictEqual(
-        svgpath('M40 30a20 40 -45 0 1 20 50').matrix([ 1.5, 0.5, 0.5, 1.5, 10, 15 ]).round(0).toString(),
+        svgpath('M40 30a20 40 -45 0 1 20 50').matrix([1.5, 0.5, 0.5, 1.5, 10, 15]).round(0).toString(),
         'M85 80a80 20 45 0 1 55 85'
       );
 
       assert.strictEqual(
-        svgpath('M40 30A20 40 -45 0 1 20 50').matrix([ 1.5, 0.5, 0.5, 1.5, 10, 15 ]).round(0).toString(),
+        svgpath('M40 30A20 40 -45 0 1 20 50').matrix([1.5, 0.5, 0.5, 1.5, 10, 15]).round(0).toString(),
         'M85 80A80 20 45 0 1 65 100'
       );
     });
@@ -662,7 +662,7 @@ describe('API', function () {
       );
 
       assert.strictEqual(
-        svgpath('M40 30a20 40 -45 0 1 20 50').matrix([ 0, 1, -1, 0, 0, 0 ]).round(0).toString(),
+        svgpath('M40 30a20 40 -45 0 1 20 50').matrix([0, 1, -1, 0, 0, 0]).round(0).toString(),
         'M-30 40a20 40 45 0 1-50 20'
       );
 
@@ -672,7 +672,7 @@ describe('API', function () {
       );
 
       assert.strictEqual(
-        svgpath('M40 30a20 40 -45 0 1 20 50').matrix([ 0, -1, 1, 0, 0, 0 ]).round(0).toString(),
+        svgpath('M40 30a20 40 -45 0 1 20 50').matrix([0, -1, 1, 0, 0, 0]).round(0).toString(),
         'M30-40a20 40 45 0 1 50-20'
       );
     });

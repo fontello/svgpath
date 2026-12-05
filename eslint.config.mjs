@@ -19,7 +19,6 @@ export default [
       'no-var': 'off',
       'one-var': 'off',
       'no-useless-return': 'off',
-      '@stylistic/array-bracket-spacing': 'off',
       '@stylistic/indent': 'off',
       '@stylistic/no-multi-spaces': 'off',
       '@stylistic/no-multiple-empty-lines': 'off',

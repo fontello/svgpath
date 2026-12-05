@@ -14,7 +14,7 @@ describe('Matrix', function () {
   it('ignore empty actions', function () {
     m = matrix();
 
-    m.matrix([ 1, 0, 0, 1, 0, 0 ]);
+    m.matrix([1, 0, 0, 1, 0, 0]);
     assert.strictEqual(m.queue.length, 0);
 
     m.translate(0, 0);
@@ -34,8 +34,8 @@ describe('Matrix', function () {
   });
 
   it('do nothing on empty queue', function () {
-    assert.deepEqual(matrix().calc(10, 11, false), [ 10, 11 ]);
-    assert.deepEqual(matrix().toArray(), [ 1, 0, 0, 1, 0, 0 ]);
+    assert.deepEqual(matrix().calc(10, 11, false), [10, 11]);
+    assert.deepEqual(matrix().toArray(), [1, 0, 0, 1, 0, 0]);
   });
 
   it('compose', function () {
@@ -61,10 +61,10 @@ describe('Matrix', function () {
       .scale(2, 3);
 
     assert.strictEqual(m.cache, null);
-    assert.deepEqual(m.toArray(), [ 2, 0, 0, 3, 10, 20 ]);
-    assert.deepEqual(m.cache, [ 2, 0, 0, 3, 10, 20 ]);
-    m.cache = [ 1, 2, 3, 4, 5, 6 ];
-    assert.deepEqual(m.toArray(), [ 1, 2, 3, 4, 5, 6 ]);
+    assert.deepEqual(m.toArray(), [2, 0, 0, 3, 10, 20]);
+    assert.deepEqual(m.cache, [2, 0, 0, 3, 10, 20]);
+    m.cache = [1, 2, 3, 4, 5, 6];
+    assert.deepEqual(m.toArray(), [1, 2, 3, 4, 5, 6]);
   });
 
 });
