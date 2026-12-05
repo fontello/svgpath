@@ -10,10 +10,6 @@ export default [
     languageOptions: {
       sourceType: 'commonjs'
     },
-    linterOptions: {
-      reportUnusedDisableDirectives: 'off'
-    },
-    // Preserve the existing source style during the config migration.
     rules: {
       camelcase: 'off',
       'no-var': 'off',
