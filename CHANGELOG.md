@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.7.1] - 2026-12-09
+### Fixed
+- `.round()`: account for rounding errors in relative curve control points, #73.
+
+
 ## [2.7.0] - 2026-12-05
 ### Fixed
 - `.unarc()`: arcs with tiny sweep angle (huge radii) are emitted as lines, #69.
@@ -172,6 +177,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First release.
 
 
+[2.7.1]: https://github.com/fontello/svgpath/compare/2.7.0...2.7.1
 [2.7.0]: https://github.com/fontello/svgpath/compare/2.6.0...2.7.0
 [2.6.0]: https://github.com/fontello/svgpath/compare/2.5.0...2.6.0
 [2.5.0]: https://github.com/fontello/svgpath/compare/2.4.1...2.5.0
