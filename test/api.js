@@ -430,6 +430,27 @@ describe('API', function () {
       )
     })
 
+    it('should keep a relative quadratic control point on its endpoint', function () {
+      assert.strictEqual(
+        svgpath('M.4 .6q4.2 4.8 4.2 4.8t4.2 0').round().toString(),
+        'M0 1q5 4 5 4t4 0'
+      )
+    })
+
+    it('should track rounding errors for relative cubic control points', function () {
+      assert.strictEqual(
+        svgpath('M.04 .06c.12 .28 .32 .48 .52 .68s.08 .22 .32 .48').round(1).toString(),
+        'M0 0.1c0.2 0.2 0.4 0.4 0.6 0.6s0 0.3 0.3 0.5'
+      )
+    })
+
+    it('should round all relative spline points from the same origin', function () {
+      assert.strictEqual(
+        svgpath('M.4 .6r1.2 2.8 3.2 4.8 5.2 6.8 7.2 8.8').round().toString(),
+        'M0 1r2 2 4 4 6 6 8 8'
+      )
+    })
+
     it('set precision', function () {
       assert.strictEqual(
         svgpath('M10.123 10.456L20.4351 30.0000').round(2).toString(),
