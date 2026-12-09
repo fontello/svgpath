@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased]
+### Fixed
+- Path parser: accept a trailing dot before an exponent after a single-digit integer part (`1.e2`, `0.e1`).
+
+
 ## [2.7.1] - 2026-12-09
 ### Fixed
 - `.round()`: account for rounding errors in relative curve control points, #73.
