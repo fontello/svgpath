@@ -6,9 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [Unreleased]
+## [2.7.2] - 2026-12-10
 ### Fixed
-- Path parser: accept a trailing dot before an exponent after a single-digit integer part (`1.e2`, `0.e1`).
+- Path parser: accept a trailing dot before an exponent after a single-digit
+  integer part (`1.e2`, `0.e1`), #74.
+- Arc transforms: keep sweep flag numeric for correct `.unarc()` and repeated
+  flips, #75.
 
 
 ## [2.7.1] - 2026-12-09
@@ -182,6 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First release.
 
 
+[2.7.2]: https://github.com/fontello/svgpath/compare/2.7.1...2.7.2
 [2.7.1]: https://github.com/fontello/svgpath/compare/2.7.0...2.7.1
 [2.7.0]: https://github.com/fontello/svgpath/compare/2.6.0...2.7.0
 [2.6.0]: https://github.com/fontello/svgpath/compare/2.5.0...2.6.0
