@@ -152,6 +152,53 @@ describe('Transform', function () {
     })
   })
 
+  describe('params separators', function () {
+    it('sign or dot starts a new param', function () {
+      assert.strictEqual(svgpath('M1 1').transform('translate(10-5)').toString(), 'M11-4')
+      assert.strictEqual(svgpath('M1 1').transform('translate(.5.5)').toString(), 'M1.5 1.5')
+      assert.strictEqual(svgpath('M1 1').transform('scale(2-1)').toString(), 'M2-1')
+      assert.strictEqual(svgpath('M1 1').transform('translate(10+5)').toString(), 'M11 6')
+      assert.strictEqual(
+        svgpath('M10 10L15 10').transform('rotate(90-10-10)').round(0).toString(),
+        'M-30 10L-30 15'
+      )
+      assert.strictEqual(
+        svgpath('M5 5').transform('matrix(1.5.5.5 1.5-10-15)').toString(),
+        'M0-5'
+      )
+    })
+
+    it('exponents and leading plus', function () {
+      assert.strictEqual(svgpath('M1 1').transform('translate(1e1-1E+1)').toString(), 'M11-9')
+      assert.strictEqual(svgpath('M1 1').transform('translate(+10+5)').toString(), 'M11 6')
+      assert.strictEqual(svgpath('M1 1').transform('translate(1e-1.5)').toString(), 'M1.1 1.5')
+      assert.strictEqual(svgpath('M1 1').transform('translate(1.e1.5)').toString(), 'M11 1.5')
+    })
+
+    it('several transforms', function () {
+      assert.strictEqual(
+        svgpath('M1 1').transform('translate(10-5)scale(2-1), translate(.5.5)').toString(),
+        'M13-6.5'
+      )
+    })
+
+    it('whitespace and comma separators work as before', function () {
+      assert.strictEqual(svgpath('M1 1').transform('translate( 10 , -5 )').toString(), 'M11-4')
+      assert.strictEqual(svgpath('M1 1').transform('translate(\t10\t-5 )').toString(), 'M11-4')
+      assert.strictEqual(svgpath('M1 1').transform('translate(10,-5,)').toString(), 'M1 1')
+      assert.strictEqual(svgpath('M1 1').transform('translate(10,)').toString(), 'M11 1')
+    })
+
+    it('invalid param still counts as 0', function () {
+      assert.strictEqual(svgpath('M1 1').transform('translate(10px 5)').toString(), 'M1 6')
+      assert.strictEqual(svgpath('M1 1').transform('translate(1e 5)').toString(), 'M1 6')
+      assert.strictEqual(svgpath('M1 1').transform('translate(10-5px)').toString(), 'M1 1')
+      assert.strictEqual(svgpath('M1 1').transform('scale(2 x)').toString(), 'M2 0')
+      assert.strictEqual(svgpath('M1 1').transform('translate(1e.5)').toString(), 'M1 1')
+      assert.strictEqual(svgpath('M1 1').transform('translate(10-.)').toString(), 'M1 1')
+    })
+  })
+
   describe('misc', function () {
     it('empty transforms', function () {
       assert.strictEqual(
