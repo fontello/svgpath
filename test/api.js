@@ -709,5 +709,17 @@ describe('API', function () {
         'M30 30A20 15 90 0 1 10 30'
       )
     })
+
+    it('should keep sweep flag numeric after flipping', function () {
+      assert.strictEqual(
+        svgpath('M10 10A20 15 90 0 1 30 10').scale(-1, 1).round(5).scale(-1, 1).toString(),
+        'M10 10A20 15 90 0 1 30 10'
+      )
+
+      assert.strictEqual(
+        svgpath('M0 0A10 10 0 0 1 10 10').scale(-1, 1).unarc().round(2).toString(),
+        svgpath('M0 0A10 10 0 0 1 10 10').unarc().scale(-1, 1).round(2).toString()
+      )
+    })
   })
 })
