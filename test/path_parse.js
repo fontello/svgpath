@@ -36,6 +36,9 @@ describe('Path parse', function () {
     assert.strictEqual(svgpath('M 0.1e-2 0').toString(), 'M0.001 0')
     assert.strictEqual(svgpath('M .1e-2 0').toString(), 'M0.001 0')
     assert.strictEqual(svgpath('M0.6.5').toString(), 'M0.6 0.5')
+    // trailing dot is allowed before an exponent after any integer part
+    assert.strictEqual(svgpath('M 1.e2 0').toString(), 'M100 0')
+    assert.strictEqual(svgpath('M 0.e1 5.e-1').toString(), 'M0 0.5')
   })
 
   it('repeated', function () {
