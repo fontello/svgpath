@@ -153,6 +153,21 @@ describe('Transform', function () {
   })
 
   describe('misc', function () {
+    it('reads a negative number immediately after an exponent', function () {
+      assert.strictEqual(svgpath('M0 0').transform('translate(2e+1-5)').toString(), 'M20-5')
+    })
+
+    it('allows a line break between parameters', function () {
+      assert.strictEqual(svgpath('M0 0').transform('translate(20\n10)').toString(), 'M20 10')
+    })
+
+    it('skips a transform with an invalid number', function () {
+      assert.strictEqual(
+        svgpath('M10 10').transform('translate(5) scale(foo) scale(2)').toString(),
+        'M25 20'
+      )
+    })
+
     it('empty transforms', function () {
       assert.strictEqual(
         svgpath('M0 0 L 10 10 20 10')
