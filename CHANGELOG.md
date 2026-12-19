@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [2.7.3] - 2026-12-19
+### Security
+- Replaced regular expressions in `.transform()` with an SVG transform parser
+  to prevent ReDoS on malformed input.
+
+### Fixed
+- `.transform()` now handles adjacent numbers and line breaks between parameters
+  and skips transforms with invalid numbers.
+
+### Changed
+- Switched to npm trusted publishing via GitHub Actions.
+
+
 ## [2.7.2] - 2026-12-10
 ### Fixed
 - Path parser: accept a trailing dot before an exponent after a single-digit
@@ -185,6 +198,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First release.
 
 
+[2.7.3]: https://github.com/fontello/svgpath/compare/2.7.2...2.7.3
 [2.7.2]: https://github.com/fontello/svgpath/compare/2.7.1...2.7.2
 [2.7.1]: https://github.com/fontello/svgpath/compare/2.7.0...2.7.1
 [2.7.0]: https://github.com/fontello/svgpath/compare/2.6.0...2.7.0
