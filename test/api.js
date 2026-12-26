@@ -570,18 +570,25 @@ describe('API', function () {
       )
     })
 
-    it('arc with huge radii (tiny sweep angle) becomes a line', function () {
-      // Real-world icon: chord ~303, radius ~5.7e17. Without the guard the
-      // end point was computed as (8192303520, -2439118528).
+    it('keeps control points near the chord for nearly straight arcs (#69)', function () {
+      // The control points lie almost exactly at 1/3 and 2/3 of the chord.
       assert.strictEqual(
         svgpath('M239.176 426.423a573626277316822300 573626277316822300 0 0 1 290.377143-86.454857z')
-          .unarc().toString(),
-        'M239.176 426.423l290.377143-86.454857z'
+          .unarc().round(6).toString(),
+        'M239.176 426.423C335.968381 397.604714 432.760762 368.786429 529.553143 339.968143z'
       )
 
       assert.strictEqual(
-        svgpath('M16.35 32.1A39212733800954650 39212733800954650 0 0 0 36.2 38.01').unarc().toString(),
-        'M16.35 32.1L36.2 38.01'
+        svgpath('M16.35 32.1A39212733800954650 39212733800954650 0 0 0 36.2 38.01').unarc().round(6).toString(),
+        'M16.35 32.1C22.966667 34.07 29.583333 36.04 36.2 38.01'
+      )
+    })
+
+    it('preserves the bend of a tiny sweep on a stretched ellipse', function () {
+      // The sweep is only 2e-9 radians, but the midpoint is 0.5 units above the chord.
+      assert.strictEqual(
+        svgpath('M0 0A1e9 1e18 0 0 1 2 0').unarc().round(6).toString(),
+        'M0 0C0.666667-0.666667 1.333333-0.666667 2 0'
       )
     })
 
