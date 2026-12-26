@@ -677,6 +677,29 @@ describe('API', function () {
       )
     })
 
+    it('collapses an arc when scaling to zero between rotations', function () {
+      assert.strictEqual(
+        svgpath('M0 0A1 2 45 0 1 1 0').rotate(15).scale(1, 0).rotate(30).toString(),
+        svgpath('M0 0L1 0').rotate(15).scale(1, 0).rotate(30).toString()
+      )
+    })
+
+    it('preserves the aspect ratio of small ellipses', function () {
+      // The radii expand to fit the chord, giving a half ellipse of height 100.
+      var path = svgpath('M0 0A1e-6 2e-6 0 0 1 100 0').translate(1).unarc().round(5)
+
+      assert.deepStrictEqual(path.segments[1].slice(-2), [51, -100])
+    })
+
+    it('preserves the bend of a very thin ellipse', function () {
+      var arc = 'M0 0A1e11 1e22 0 0 1 2 0'
+
+      assert.strictEqual(
+        svgpath(arc).scale(2).unarc().round(6).toString(),
+        svgpath(arc).unarc().scale(2).round(6).toString()
+      )
+    })
+
     it('rotate to +/- 90 degree', function () {
       assert.strictEqual(
         svgpath('M40 30a20 40 -45 0 1 20 50').rotate(90).round(0).toString(),
