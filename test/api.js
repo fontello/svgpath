@@ -624,6 +624,14 @@ describe('API', function () {
       assert.strictEqual(segments[2][6], -2e12)
     })
 
+    it('preserves a relative arc when its endpoint rounds to the start', function () {
+      var segments = svgpath('M100 200a10 10 0 1 1 3e-15 4e-15').unarc().round(6).segments
+
+      assert.strictEqual(segments.length, 5)
+      // The chord points along (3, 4), so the diameter points along (4, -3).
+      assert.deepStrictEqual(segments[2].slice(-2), [116, 188])
+    })
+
     it('last curve ends exactly at the arc end point', function () {
       var segments = svgpath('M100 100A30 50 37 1 1 110.3 110.7').unarc().segments
       var last = segments[segments.length - 1]
