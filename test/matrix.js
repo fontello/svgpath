@@ -6,11 +6,9 @@ var it = require('node:test').it
 var assert = require('assert')
 var matrix = require('../lib/matrix')
 
-var m
-
 describe('Matrix', function () {
   it('ignore empty actions', function () {
-    m = matrix()
+    var m = matrix()
 
     m.matrix([1, 0, 0, 1, 0, 0])
     assert.strictEqual(m.queue.length, 0)
@@ -37,7 +35,7 @@ describe('Matrix', function () {
   })
 
   it('compose', function () {
-    m = matrix()
+    var m = matrix()
       .translate(10, 10)
       .translate(-10, -10)
       .rotate(180, 10, 10)
@@ -54,7 +52,7 @@ describe('Matrix', function () {
   })
 
   it('cache', function () {
-    m = matrix()
+    var m = matrix()
       .translate(10, 20)
       .scale(2, 3)
 
