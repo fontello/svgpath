@@ -29,6 +29,7 @@ describe('Path parse', function () {
 
   it('params formats', function () {
     assert.strictEqual(svgpath('M 0.0 0.0').toString(), 'M0 0')
+    assert.strictEqual(svgpath('M09 010L00-003.5').toString(), 'M9 10L0-3.5')
     assert.strictEqual(svgpath('M 1e2 0').toString(), 'M100 0')
     assert.strictEqual(svgpath('M 1e+2 0').toString(), 'M100 0')
     assert.strictEqual(svgpath('M +1e+2 0').toString(), 'M100 0')
@@ -63,7 +64,7 @@ describe('Path parse', function () {
     assert.strictEqual(svgpath('M+').err, 'SvgPath: param should start with 0..9 or `.` (at pos 2)')
     assert.strictEqual(svgpath('M. 0').err, 'SvgPath: invalid number (at pos 1)')
     assert.strictEqual(svgpath('M0 -1e999').err, 'SvgPath: invalid number (at pos 3)')
-    assert.strictEqual(svgpath('M00').err, 'SvgPath: numbers started with `0` such as `09` are illegal (at pos 1)')
+    assert.strictEqual(svgpath('M00').err, 'SvgPath: missed param (at pos 3)')
     assert.strictEqual(svgpath('M0e').err, 'SvgPath: invalid float exponent (at pos 3)')
     assert.strictEqual(svgpath('M0').err, 'SvgPath: missed param (at pos 2)')
     assert.strictEqual(svgpath('M0,0,').err, 'SvgPath: missed param (at pos 5)')
