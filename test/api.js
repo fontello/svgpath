@@ -509,24 +509,14 @@ describe('API', function () {
       )
     })
 
-    it('rounding errors', function () {
-      // Coverage
-      //
-      // Due to rounding errors, with these exact arguments radicant
-      // will be -9.974659986866641e-17, causing Math.sqrt() of that to be NaN
-      //
+    it('corrects undersized radii on an axis-aligned ellipse', function () {
       assert.strictEqual(
         svgpath('M-0.5 0 A 0.09188163040671497 0.011583783896639943 0 0 1 0 0.5').unarc().round(5).toString(),
         'M-0.5 0C0.59517-0.01741 1.59491 0.08041 1.73298 0.21848 1.87105 0.35655 1.09517 0.48259 0 0.5'
       )
     })
 
-    it('rounding errors #2', function () {
-      // Coverage
-      //
-      // Due to rounding errors this will compute Math.acos(-1.0000000000000002)
-      // and fail when calculating vector between angles
-      //
+    it('corrects undersized radii on a rotated ellipse', function () {
       assert.strictEqual(
         svgpath('M-0.07467194809578359 -0.3862391309812665' +
             'A1.2618792965076864 0.2013618852943182 90 0 1 -0.7558937461581081 -0.8010219619609416')
@@ -534,6 +524,20 @@ describe('API', function () {
 
         'M-0.07467-0.38624C-0.09295 0.79262-0.26026 1.65542-0.44838 1.54088' +
         '-0.63649 1.42634-0.77417 0.37784-0.75589-0.80102'
+      )
+    })
+
+    it('keeps an exact quarter circle in one curve', function () {
+      assert.strictEqual(
+        svgpath('M0 0A10 10 0 0 1 10 10').unarc().round(2).toString(),
+        'M0 0C5.52 0 10 4.48 10 10'
+      )
+    })
+
+    it('ignores the large arc flag when the corrected arc spans 180 degrees', function () {
+      assert.strictEqual(
+        svgpath('M0 0A1 1 0 1 1 1 2').unarc().round(5).toString(),
+        svgpath('M0 0A1 1 0 0 1 1 2').unarc().round(5).toString()
       )
     })
 
@@ -605,8 +609,12 @@ describe('API', function () {
       }
     })
 
-    it('large arc flag with huge radii is not replaced by a line', function () {
-      assert.ok(/C/.test(svgpath('M0 0A1e12 1e12 0 1 1 10 0').unarc().toString()))
+    it('preserves a nearly full circle when the chord is tiny compared to the radius', function () {
+      var segments = svgpath('M0 0A1e12 1e12 0 1 1 1 0').unarc().round().segments
+
+      assert.strictEqual(segments.length, 5)
+      // Halfway around the circle, the arc is a full diameter from the chord.
+      assert.strictEqual(segments[2][6], -2e12)
     })
 
     it('last curve ends exactly at the arc end point', function () {
