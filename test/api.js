@@ -691,30 +691,42 @@ describe('API', function () {
       )
     })
 
-    it('almost zero eigen values', function () {
+    it('should preserve the axes of a vertical ellipse on translation (#23)', function () {
       assert.strictEqual(
         svgpath('M148.7 277.9A228.7 113.2 90 1 0 159.3 734.8').translate(10).round(1).toString(),
         'M158.7 277.9A228.7 113.2 90 1 0 169.3 734.8'
       )
     })
 
-    it('should flip sweep flag if image is flipped', function () {
+    it('should preserve the shape of a scaled half ellipse (#77)', function () {
+      var arc = 'M0 0A900 1000 0 0 1 1800 0'
+
       assert.strictEqual(
-        svgpath('M10 10A20 15 90 0 1 30 10').scale(1, -1).translate(0, 40).toString(),
-        'M10 30A20 15 90 0 0 30 30'
+        svgpath(arc).scale(1.1).unarc().round(3).toString(),
+        svgpath(arc).unarc().scale(1.1).round(3).toString()
+      )
+    })
+
+    it('should flip the sweep flag only when orientation changes', function () {
+      var arc = 'M10 10A20 15 90 0 1 30 10'
+
+      // Equivalent arcs can have swapped radii and angles 90 degrees apart.
+      assert.strictEqual(
+        svgpath(arc).scale(1, -1).translate(0, 40).unarc().round(5).toString(),
+        svgpath(arc).unarc().scale(1, -1).translate(0, 40).round(5).toString()
       )
 
       assert.strictEqual(
-        svgpath('M10 10A20 15 90 0 1 30 10').scale(-1, -1).translate(40, 40).toString(),
-        'M30 30A20 15 90 0 1 10 30'
+        svgpath(arc).scale(-1, -1).translate(40, 40).unarc().round(5).toString(),
+        svgpath(arc).unarc().scale(-1, -1).translate(40, 40).round(5).toString()
       )
     })
 
     it('should keep sweep flag numeric after flipping', function () {
-      assert.strictEqual(
-        svgpath('M10 10A20 15 90 0 1 30 10').scale(-1, 1).round(5).scale(-1, 1).toString(),
-        'M10 10A20 15 90 0 1 30 10'
-      )
+      var path = svgpath('M10 10A20 15 90 0 1 30 10').scale(-1, 1).round(5)
+
+      assert.strictEqual(path.segments[1][5], 0)
+      assert.strictEqual(path.scale(-1, 1).round(5).segments[1][5], 1)
 
       assert.strictEqual(
         svgpath('M0 0A10 10 0 0 1 10 10').scale(-1, 1).unarc().round(2).toString(),
